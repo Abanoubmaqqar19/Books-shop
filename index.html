@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marrow & Pine — An independent bookshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3ECDD;
+    --paper-deep:#EAE0C9;
+    --forest:#1F3A2E;
+    --forest-deep:#132720;
+    --burgundy:#7A2E2E;
+    --mustard:#C88A17;
+    --line:#DDD0AE;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--forest-deep);font-family:'Inter',sans-serif;line-height:1.65;}
+  h1,h2,h3,.display{font-family:'Lora',serif;font-weight:600;letter-spacing:-0.01em;color:var(--forest-deep);}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(243,236,221,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:80px;}
+  .logo{font-family:'Lora';font-style:italic;font-size:22px;font-weight:600;}
+  .logo span{color:var(--burgundy);}
+  .nav-links{display:flex;gap:32px;font-size:14.5px;}
+  .nav-links a{opacity:0.75;}
+  .nav-links a:hover{opacity:1;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:2px;font-weight:600;font-size:14px;cursor:pointer;border:1.5px solid var(--forest-deep);transition:all .2s;}
+  .btn-solid{background:var(--forest-deep);color:var(--paper);}
+  .btn-solid:hover{background:var(--burgundy);border-color:var(--burgundy);}
+  .btn-outline{background:transparent;}
+  .btn-outline:hover{background:var(--forest-deep);color:var(--paper);}
+  .burger{display:none;font-size:24px;background:none;border:none;color:var(--forest-deep);}
+
+  .hero{padding:90px 0 100px;display:grid;grid-template-columns:1fr 0.85fr;gap:56px;align-items:center;}
+  .hero-eyebrow{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--burgundy);font-weight:600;margin-bottom:22px;display:block;}
+  .hero h1{font-size:clamp(36px,5vw,58px);line-height:1.12;margin-bottom:24px;font-style:italic;}
+  .hero p{font-size:17px;opacity:0.72;max-width:420px;margin-bottom:32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+
+  .shelf{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+  }
+  .book-spine{
+    aspect-ratio:2/5;border-radius:2px 6px 6px 2px;position:relative;
+    display:flex;align-items:flex-end;padding:14px 8px;
+    box-shadow:2px 4px 10px rgba(19,39,32,0.15);
+    writing-mode:vertical-rl;font-family:'Lora';font-size:11px;color:rgba(255,255,255,0.85);font-weight:600;
+  }
+  .b1{background:var(--forest);}
+  .b2{background:var(--burgundy);}
+  .b3{background:var(--mustard);}
+  .b4{background:#3E4A2E;}
+  .b5{background:#5C2A44;}
+
+  .marquee{background:var(--forest-deep);color:var(--paper);overflow:hidden;padding:14px 0;}
+  .marquee-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 24s linear infinite;font-size:13px;letter-spacing:0.06em;font-style:italic;font-family:'Lora';opacity:0.85;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  section{padding:100px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;gap:24px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(28px,4vw,38px);}
+  .kicker{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--burgundy);font-weight:600;margin-bottom:10px;display:block;}
+  .section-head p{opacity:0.62;max-width:360px;font-size:15px;}
+
+  .pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .pick-card{}
+  .pick-cover{
+    aspect-ratio:2/3;border-radius:4px;margin-bottom:16px;position:relative;
+    box-shadow:0 16px 30px -14px rgba(19,39,32,0.35);
+    display:flex;flex-direction:column;justify-content:space-between;padding:20px;
+  }
+  .pick-cover.p1{background:linear-gradient(160deg, rgba(46,79,62,0.82), rgba(19,39,32,0.9)), url('https://images.unsplash.com/photo-1593430980369-68efc5a5eb34?w=600&q=80&auto=format&fit=crop') center/cover;}
+  .pick-cover.p2{background:linear-gradient(160deg, rgba(154,70,70,0.82), rgba(122,46,46,0.9)), url('https://images.unsplash.com/photo-1602722053020-af31042989d5?w=600&q=80&auto=format&fit=crop') center/cover;}
+  .pick-cover.p3{background:linear-gradient(160deg, rgba(221,164,58,0.8), rgba(148,107,20,0.9)), url('https://images.unsplash.com/photo-1543248939-4296e1fea89b?w=600&q=80&auto=format&fit=crop') center/cover;}
+  .pick-cover.p4{background:linear-gradient(160deg, rgba(92,74,122,0.82), rgba(46,33,64,0.9)), url('https://images.unsplash.com/photo-1545696648-86c761bc5410?w=600&q=80&auto=format&fit=crop') center/cover;}
+  .pick-cover .genre{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.75);}
+  .pick-cover .title{font-family:'Lora';font-size:18px;color:#fff;font-weight:600;line-height:1.25;}
+  .pick-card .author{font-size:13px;opacity:0.55;margin-bottom:6px;}
+  .pick-card .price{font-weight:600;font-size:14.5px;}
+
+  .staff-section{background:var(--paper-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .staff-card{background:var(--paper);border:1px solid var(--line);padding:30px;border-radius:4px;}
+  .staff-card .staff-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .staff-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--mustard),var(--burgundy));}
+  .staff-card h4{font-size:15px;}
+  .staff-card small{opacity:0.55;font-size:12.5px;}
+  .staff-card blockquote{font-style:italic;font-size:15px;opacity:0.78;margin-bottom:10px;}
+  .staff-card .rec-title{font-weight:600;font-size:14px;color:var(--burgundy);}
+
+  .events-band{display:grid;grid-template-columns:1fr 1fr;gap:0;background:linear-gradient(160deg, rgba(19,39,32,0.88), rgba(19,39,32,0.94)), url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1200&q=80&auto=format&fit=crop') center/cover;color:var(--paper);border-radius:16px;overflow:hidden;margin:0 32px;max-width:1140px;margin-inline:auto;}
+  .events-copy{padding:64px 56px;}
+  .events-copy .kicker{color:var(--mustard);}
+  .events-copy h2{color:var(--paper);margin-bottom:18px;}
+  .events-copy p{opacity:0.75;margin-bottom:28px;max-width:380px;}
+  .events-list{padding:64px 56px;background:rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:22px;}
+  .event-row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(243,236,221,0.14);padding-bottom:18px;font-size:14.5px;}
+  .event-row .date{color:var(--mustard);font-weight:600;font-family:'Lora';}
+
+  .cta-final{text-align:center;padding-top:100px;}
+  .cta-final h2{margin-bottom:16px;}
+  .cta-final p{opacity:0.65;max-width:440px;margin:0 auto 30px;}
+
+  footer{padding:70px 0 40px;border-top:1px solid var(--line);}
+  .footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;margin-bottom:50px;}
+  .footer-grid h4{font-size:13px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.5;margin-bottom:16px;}
+  .footer-grid a{display:block;font-size:14px;opacity:0.72;margin-bottom:11px;}
+  .footer-bottom{display:flex;justify-content:space-between;font-size:13px;opacity:0.5;border-top:1px solid var(--line);padding-top:24px;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero{grid-template-columns:1fr;}
+    .shelf{grid-template-columns:repeat(5,1fr);}
+    .pick-grid{grid-template-columns:repeat(2,1fr);}
+    .staff-grid{grid-template-columns:1fr;}
+    .events-band{grid-template-columns:1fr;}
+    .events-copy,.events-list{padding:44px 32px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .pick-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">Marrow <span>&</span> Pine</div>
+    <div class="nav-links">
+      <a href="#picks">This Month's Picks</a>
+      <a href="#staff">Staff Recs</a>
+      <a href="#events">Events</a>
+    </div>
+    <a href="#picks" class="btn btn-solid">Shop Books</a>
+    <button class="burger">☰</button>
+  </nav>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <span class="hero-eyebrow">Independent · Est. 2011 · Portland, ME</span>
+    <h1>A shop for people who read the acknowledgments too.</h1>
+    <p>Curated new releases, staff-written shelf notes, and a reading room that stays open till ten. Order online, or come sit with us a while.</p>
+    <div class="hero-actions">
+      <a href="#picks" class="btn btn-solid">Browse This Month's Picks</a>
+      <a href="#staff" class="btn btn-outline">Staff Recommendations →</a>
+    </div>
+  </div>
+  <div class="shelf">
+    <div class="book-spine b1">MERIDIAN</div>
+    <div class="book-spine b2">HARBOR LIGHT</div>
+    <div class="book-spine b3">FIELD NOTES</div>
+    <div class="book-spine b4">THE LONG THAW</div>
+    <div class="book-spine b5">ORCHARD</div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Free local delivery in Portland</span><span>Signed first editions weekly</span><span>Book clubs every Thursday</span><span>Open till 10pm</span>
+    <span>Free local delivery in Portland</span><span>Signed first editions weekly</span><span>Book clubs every Thursday</span><span>Open till 10pm</span>
+  </div>
+</div>
+
+<section id="picks">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">This month's picks</span>
+        <h2>What we're pressing into people's hands</h2>
+      </div>
+      <p>Chosen and hand-sold by our staff — not a bestseller algorithm in sight.</p>
+    </div>
+    <div class="pick-grid">
+      <div class="pick-card">
+        <div class="pick-cover p1">
+          <span class="genre">Literary Fiction</span>
+          <span class="title">Meridian</span>
+        </div>
+        <div class="author">Alma Fischer</div>
+        <div class="price">$27.00</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-cover p2">
+          <span class="genre">Historical Fiction</span>
+          <span class="title">Harbor Light</span>
+        </div>
+        <div class="author">Devon Okafor</div>
+        <div class="price">$24.50</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-cover p3">
+          <span class="genre">Essays</span>
+          <span class="title">Field Notes</span>
+        </div>
+        <div class="author">Ren Whitfield</div>
+        <div class="price">$21.00</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-cover p4">
+          <span class="genre">Poetry</span>
+          <span class="title">Orchard</span>
+        </div>
+        <div class="author">Sana Iyer</div>
+        <div class="price">$18.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="staff" class="staff-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Staff recommendations</span>
+        <h2>Shelf notes from the people who read them first</h2>
+      </div>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card">
+        <div class="staff-head"><div class="staff-avatar"></div><div><h4>Marisol, buyer</h4><small>12 years bookselling</small></div></div>
+        <blockquote>"I haven't stopped talking about this one since March. Read it in a single sitting and immediately reread the ending."</blockquote>
+        <div class="rec-title">→ The Long Thaw</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-head"><div class="staff-avatar"></div><div><h4>Theo, evenings</h4><small>Poetry section lead</small></div></div>
+        <blockquote>"Iyer's second collection. Give it to someone who says they don't usually read poetry — it'll change their mind."</blockquote>
+        <div class="rec-title">→ Orchard</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-head"><div class="staff-avatar"></div><div><h4>Priya, front desk</h4><small>Mystery & thriller</small></div></div>
+        <blockquote>"Sharp, funny, and genuinely surprising twist. I pressed this into six customers' hands this week alone."</blockquote>
+        <div class="rec-title">→ Harbor Light</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="events-band">
+    <div class="events-copy">
+      <span class="kicker">In the shop</span>
+      <h2>Come read with us</h2>
+      <p>Author talks, a Thursday book club, and a reading room that's open long after most shops close.</p>
+      <a href="#" class="btn btn-outline" style="border-color:rgba(243,236,221,0.3);color:var(--paper);">See Full Calendar →</a>
+    </div>
+    <div class="events-list">
+      <div class="event-row"><span>Author Talk: Alma Fischer</span><span class="date">Aug 21</span></div>
+      <div class="event-row"><span>Thursday Book Club — "Field Notes"</span><span class="date">Aug 27</span></div>
+      <div class="event-row"><span>Poetry Open Mic Night</span><span class="date">Sep 3</span></div>
+      <div class="event-row" style="border-bottom:none;"><span>Kids' Storytime, Saturdays</span><span class="date">Weekly</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cta-final">
+    <span class="kicker">Newsletter</span>
+    <h2>A short letter, once a month</h2>
+    <p>New arrivals, staff picks, and what's happening in the shop — no spam, just books.</p>
+    <a href="#" class="btn btn-solid">Subscribe</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;">Marrow <span>&</span> Pine</div>
+        <p style="opacity:0.6;font-size:14px;max-width:280px;">An independent bookshop in Portland, Maine, open since 2011.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#">New Releases</a>
+        <a href="#">Staff Picks</a>
+        <a href="#">Gift Cards</a>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <a href="#">Hours & Location</a>
+        <a href="#">Events Calendar</a>
+        <a href="#">Book Clubs</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="#">Our Story</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Marrow & Pine Booksellers</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
